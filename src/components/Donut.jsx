@@ -8,7 +8,7 @@ export default function Donut({ datos, etiqueta = 'Gastos' }) {
   return (
     <div className="donut-wrap">
       <svg viewBox="0 0 160 160" width="170" height="170" role="img" aria-label={`Distribución de ${etiqueta}`}>
-        <circle cx="80" cy="80" r={R} fill="none" stroke="#eef2f3" strokeWidth="22" />
+        <circle cx="80" cy="80" r={R} fill="none" style={{ stroke: 'var(--gris-claro)' }} strokeWidth="22" />
         {total > 0 &&
           datos.map((d) => {
             const len = (d.total / total) * C

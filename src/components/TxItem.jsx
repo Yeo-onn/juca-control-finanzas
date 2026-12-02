@@ -19,7 +19,7 @@ export default function TxItem({ m, state, onClick }) {
   if (m.tipo === 'transferencia') {
     return (
       <button className="tx" onClick={onClick}>
-        <span className="cat-dot" style={{ background: '#0e8f8a', width: 40, height: 40 }}><Icon name="swap" size={20} /></span>
+        <CatDot cat={{ color: '#0e8f8a', icono: 'swap' }} />
         <span className="tx-info">
           <strong>{m.nota || TITULO_TRANSFER[m.subtipo]}</strong>
           <small>{nombreRef(m.origen, state)} → {nombreRef(m.destino, state)}</small>
@@ -32,7 +32,7 @@ export default function TxItem({ m, state, onClick }) {
   const persona = m.personalId ? state.personal.find((p) => p.id === m.personalId)?.nombre : ''
   return (
     <button className="tx" onClick={onClick}>
-      <CatDot color={cat.color} nombre={cat.nombre} />
+      <CatDot cat={cat} />
       <span className="tx-info">
         <strong>
           {persona ? `${cat.nombre}: ${persona}` : m.nota || cat.nombre}

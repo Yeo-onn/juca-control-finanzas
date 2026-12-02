@@ -1,22 +1,24 @@
 import { useState } from 'react'
 import Icon from './Icon'
 import CatDot from './CatDot'
-import { COLORES } from '../data/categorias'
+import { COLORES, iconoDe } from '../data/categorias'
+import SelectorIcono from './SelectorIcono'
 
 export default function AjustesCategorias({ state, actions }) {
   const [tipo, setTipo] = useState('egreso')
   const [editId, setEditId] = useState(null)
   const [nombre, setNombre] = useState('')
   const [color, setColor] = useState(COLORES[0])
+  const [icono, setIcono] = useState('tag')
   const [subTxt, setSubTxt] = useState({})
   const [aviso, setAviso] = useState('')
   const lista = state.categorias[tipo]
 
-  const empezar = (c) => { setEditId(c ? c.id : 'nueva'); setNombre(c ? c.nombre : ''); setColor(c ? c.color : COLORES[0]); setAviso('') }
+  const empezar = (c) => { setEditId(c ? c.id : 'nueva'); setNombre(c ? c.nombre : ''); setColor(c ? c.color : COLORES[0]); setIcono(c ? iconoDe(c) : 'tag'); setAviso('') }
   const guardar = (e) => {
     e.preventDefault()
     if (!nombre.trim()) return setAviso('Escribe un nombre.')
-    actions.guardarCategoria(tipo, { ...(editId !== 'nueva' ? { id: editId } : {}), nombre: nombre.trim(), color })
+    actions.guardarCategoria(tipo, { ...(editId !== 'nueva' ? { id: editId } : {}), nombre: nombre.trim(), color, icono })
     setEditId(null)
   }
   const usos = (id) => state.movimientos.filter((m) => m.tipo === tipo && m.categoriaId === id).length
@@ -36,7 +38,7 @@ export default function AjustesCategorias({ state, actions }) {
       {lista.map((c) => (
         <div key={c.id} style={{ borderBottom: '1px solid var(--borde)', padding: '10px 0' }}>
           <div className="fila-edit" style={{ border: 0, padding: 0 }}>
-            <CatDot color={c.color} nombre={c.nombre} size={34} />
+            <CatDot cat={c} size={36} />
             <span><strong>{c.nombre}</strong><small>{usos(c.id)} movimientos</small></span>
             <button className="icon-btn" onClick={() => empezar(c)} aria-label={`Editar ${c.nombre}`}><Icon name="edit" size={18} /></button>
             <button className="icon-btn" onClick={() => borrar(c)} aria-label={`Eliminar ${c.nombre}`}><Icon name="trash" size={18} /></button>
@@ -49,23 +51,24 @@ export default function AjustesCategorias({ state, actions }) {
               <input className="chip-input" style={{ border: '1.5px solid var(--borde)', borderRadius: 999, padding: '4px 10px', fontSize: 12.5, width: 130 }} placeholder="+ subcategoría" value={subTxt[c.id] || ''} onChange={(e) => setSubTxt({ ...subTxt, [c.id]: e.target.value })} />
             </form>
           </div>
-          {editId === c.id && <FormCat {...{ nombre, setNombre, color, setColor, guardar, cancelar: () => setEditId(null), aviso }} />}
+          {editId === c.id && <FormCat {...{ nombre, setNombre, color, setColor, icono, setIcono, guardar, cancelar: () => setEditId(null), aviso }} />}
         </div>
       ))}
       {editId === 'nueva'
-        ? <FormCat {...{ nombre, setNombre, color, setColor, guardar, cancelar: () => setEditId(null), aviso }} />
+        ? <FormCat {...{ nombre, setNombre, color, setColor, icono, setIcono, guardar, cancelar: () => setEditId(null), aviso }} />
         : <button className="btn" style={{ marginTop: 12, width: '100%' }} onClick={() => empezar(null)}><Icon name="plus" size={18} /> Nueva categoría</button>}
     </section>
   )
 }
 
-function FormCat({ nombre, setNombre, color, setColor, guardar, cancelar, aviso }) {
+function FormCat({ nombre, setNombre, color, setColor, icono, setIcono, guardar, cancelar, aviso }) {
   return (
     <form className="inline-box" onSubmit={guardar} style={{ marginTop: 10 }}>
       <label className="campo"><span>Nombre</span><input value={nombre} maxLength={30} onChange={(e) => setNombre(e.target.value)} /></label>
       <div className="colores">
         {COLORES.map((c) => <button type="button" key={c} className={`color-op ${color === c ? 'on' : ''}`} style={{ background: c }} onClick={() => setColor(c)} aria-label={`Color ${c}`} />)}
       </div>
+      <SelectorIcono valor={icono} color={color} onChange={setIcono} />
       {aviso && <em className="error">{aviso}</em>}
       <div className="acciones2">
         <button type="button" className="btn chico" onClick={cancelar}>Cancelar</button>

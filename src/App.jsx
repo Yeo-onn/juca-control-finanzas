@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import useStore from './hooks/useStore'
 import Header from './components/Header'
 import BottomNav from './components/BottomNav'
@@ -32,6 +32,17 @@ export default function App() {
   const [guia, setGuia] = useState(() => {
     try { return !localStorage.getItem('juca-guia-vista') } catch (e) { return false }
   })
+  const [tema, setTema] = useState(() => {
+    try {
+      const g = localStorage.getItem('juca-tema')
+      if (g) return g
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'
+    } catch (e) { return 'claro' }
+  })
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+    try { localStorage.setItem('juca-tema', tema) } catch (e) { /* sin almacenamiento */ }
+  }, [tema])
   const cerrarGuia = () => {
     setGuia(false)
     try { localStorage.setItem('juca-guia-vista', '1') } catch (e) { /* sin almacenamiento */ }
@@ -59,7 +70,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} onAyuda={() => setGuia(true)} />
+      <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} onAyuda={() => setGuia(true)} tema={tema} onTema={() => setTema(tema === 'oscuro' ? 'claro' : 'oscuro')} />
       <main className="contenido">
         {pantalla === 'inicio' && <Inicio state={state} onIr={ir} onAbrir={abrirDetalle} />}
         {pantalla === 'movimientos' && (

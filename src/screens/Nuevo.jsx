@@ -217,12 +217,12 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
             <div className="cat-grid">
               {cats.map((c) => (
                 <button type="button" key={c.id} className={`cat-op ${categoriaId === c.id ? 'on' : ''}`} onClick={() => elegirCategoria(c.id)}>
-                  <CatDot color={c.color} nombre={c.nombre} size={38} />
+                  <CatDot cat={c} size={40} />
                   <small>{c.nombre}</small>
                 </button>
               ))}
               <button type="button" className="cat-op nueva" onClick={() => setAltaCat((v) => !v)}>
-                <CatDot color="#e6eeee" nombre="+" size={38} />
+                <CatDot cat={{ color: '#64748b', icono: 'plus' }} size={40} />
                 <small>Nueva</small>
               </button>
             </div>

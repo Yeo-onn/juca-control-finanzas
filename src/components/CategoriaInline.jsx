@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { COLORES } from '../data/categorias'
+import SelectorIcono from './SelectorIcono'
 
 // Mini formulario para crear una categoría nueva sin salir del formulario del movimiento
 export function NuevaCategoria({ tipo, onCrear, onCerrar }) {
   const [nombre, setNombre] = useState('')
   const [color, setColor] = useState(COLORES[0])
+  const [icono, setIcono] = useState('tag')
   const [error, setError] = useState('')
 
   const crear = () => {
     if (!nombre.trim()) return setError('Escribe el nombre de la categoría.')
-    onCrear(tipo, { nombre: nombre.trim(), color })
+    onCrear(tipo, { nombre: nombre.trim(), color, icono })
     onCerrar()
   }
 
@@ -24,6 +26,7 @@ export function NuevaCategoria({ tipo, onCrear, onCerrar }) {
           <button key={c} type="button" className={`color-op ${color === c ? 'on' : ''}`} style={{ background: c }} onClick={() => setColor(c)} aria-label={`Color ${c}`} />
         ))}
       </div>
+      <SelectorIcono valor={icono} color={color} onChange={setIcono} />
       {error && <em className="error">{error}</em>}
       <div className="acciones2">
         <button type="button" className="btn chico" onClick={onCerrar}>Cancelar</button>

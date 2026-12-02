@@ -119,7 +119,7 @@ export default function Movimientos({ state, detalleId, onAbrir, onCerrar, onEdi
             </div>
             <div className="detalle-top">
               {detCat
-                ? <CatDot color={detCat.color} nombre={detCat.nombre} size={56} />
+                ? <CatDot cat={detCat} size={56} />
                 : <span className="cat-dot" style={{ background: '#0e8f8a', width: 56, height: 56 }}><Icon name="swap" size={26} /></span>}
               <p className={`detalle-monto ${detalle.tipo}`}>{detalle.tipo === 'egreso' ? '-' : detalle.tipo === 'ingreso' ? '+' : ''}{money(detalle.monto)}</p>
             </div>

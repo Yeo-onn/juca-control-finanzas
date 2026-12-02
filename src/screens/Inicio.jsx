@@ -19,14 +19,20 @@ export default function Inicio({ state, onIr, onAbrir }) {
   return (
     <>
       <section className="hero-card">
-        <p className="hero-label">Dinero disponible ahora (efectivo + débito)</p>
+        <p className="hero-label">Dinero disponible <span>(efectivo + débito)</span></p>
         <p className="hero-monto">{money(d.total)}</p>
-        <div className="hero-row">
-          <div><span>Efectivo</span><strong>{money(d.efectivo)}</strong></div>
-          <div><span>Débito</span><strong>{money(d.debito)}</strong></div>
-          <div className="cred"><span>Crédito disp.</span><strong>{money(cred.disponible)}</strong></div>
+        <div className="reparto" aria-hidden="true">
+          <i className="ef" style={{ flexGrow: Math.max(d.efectivo, 0) || 0.001 }} />
+          <i className="db" style={{ flexGrow: Math.max(d.debito, 0) || 0.001 }} />
         </div>
-        <p className="hero-nota">El crédito no suma al total: es lo que aún puedes gastar con tus tarjetas.</p>
+        <ul className="hero-lista">
+          <li><span className="punto ef" />Efectivo<b>{money(d.efectivo)}</b></li>
+          <li><span className="punto db" />Débito<b>{money(d.debito)}</b></li>
+        </ul>
+        <div className="hero-credito">
+          <span>Crédito disponible<small>No suma al total: es lo que aún puedes gastar con tus tarjetas.</small></span>
+          <b>{money(cred.disponible)}</b>
+        </div>
       </section>
 
       {cierres.some((c) => c.fecha === hoy)

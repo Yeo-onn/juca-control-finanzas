@@ -1,0 +1,88 @@
+/* Capa de diseño: tipografía, jerarquía y iconos. Va al final para sobrescribir lo anterior. */
+:root {
+  --f-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-texto: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --turq-hero-1: #0d746f;
+  --turq-hero-2: #06403d;
+}
+html, body { font-family: var(--f-texto); -webkit-font-smoothing: antialiased; }
+body { font-feature-settings: 'tnum' 1; }
+h1, h2, h3, .hero-monto, .cred-total strong, .tx-monto, .mini strong, .bolsa strong, .cred-fila b, .marca { font-family: var(--f-display); }
+h2 { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--turq) 55%, transparent); outline-offset: 2px; }
+
+/* Encabezado liviano: el protagonismo es de la tarjeta de dinero */
+.app-header { background: transparent; color: var(--texto); border-radius: 0; padding: 16px 18px 14px; }
+.marca { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--turq-osc); letter-spacing: -0.01em; }
+.marca small { color: var(--suave); font-family: var(--f-texto); opacity: 1; font-size: 12.5px; margin-left: 0; font-weight: 500; }
+.logo-juca { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: var(--fucsia); color: #fff; font-size: 14px; font-weight: 800; }
+.app-header h1 { font-size: 30px; line-height: 1.05; letter-spacing: -0.025em; margin-top: 14px; font-weight: 700; }
+.sub { color: var(--suave); opacity: 1; font-size: 14px; margin-top: 4px; }
+.header-btn { background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); width: 38px; height: 38px; border-radius: 12px; }
+.contenido { margin-top: 0; }
+
+/* Tarjetas sobrias: borde fino, sin sombra */
+.card { border-radius: 18px; padding: 18px; border: 1px solid var(--borde); box-shadow: none; }
+
+/* Tarjeta principal: el dinero que tienes */
+.hero-card { background: linear-gradient(155deg, var(--turq-hero-1) 0%, var(--turq-hero-2) 100%); color: #fff; border: 0; border-radius: 26px; padding: 22px 20px 18px; box-shadow: 0 18px 30px -18px rgba(6, 64, 61, .7); }
+.hero-label { color: rgba(255,255,255,.78); font-size: 14px; }
+.hero-label span { opacity: .75; }
+.hero-monto { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 8px 0 18px; color: #fff; }
+.reparto { display: flex; gap: 3px; height: 8px; margin-bottom: 14px; }
+.reparto i { display: block; min-width: 4px; border-radius: 99px; }
+.reparto .ef, .punto.ef { background: var(--amarillo); }
+.reparto .db, .punto.db { background: #6fe3da; }
+.hero-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.hero-lista li { display: flex; align-items: center; gap: 9px; color: rgba(255,255,255,.88); }
+.hero-lista b { margin-left: auto; font-family: var(--f-display); font-size: 16px; color: #fff; font-weight: 650; }
+.punto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.hero-credito { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
+.hero-credito > span { display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; color: rgba(255,255,255,.88); }
+.hero-credito small { font-size: 11.5px; line-height: 1.3; color: rgba(255,255,255,.6); max-width: 190px; }
+.hero-credito b { font-family: var(--f-display); font-size: 20px; color: #ffc4e0; font-weight: 650; white-space: nowrap; }
+
+/* Acciones rápidas */
+.quick3 .btn { background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); flex-direction: column; gap: 8px; padding: 12px 6px 11px; font-size: 13px; font-weight: 650; border-radius: 16px; }
+.quick3 .btn svg { width: 38px; height: 38px; padding: 9px; border-radius: 12px; background: color-mix(in srgb, var(--turq) 14%, transparent); color: var(--turq-osc); }
+.quick3 .btn.egreso svg { background: color-mix(in srgb, var(--naranja) 15%, transparent); color: var(--naranja); }
+.quick3 .btn.ingreso svg { background: color-mix(in srgb, var(--verde) 15%, transparent); color: var(--verde); }
+.btn.fucsia { border-radius: 16px; padding: 15px; font-size: 15px; letter-spacing: -0.005em; }
+.btn { border-radius: 14px; }
+
+/* Bolsas: una franja de color en lugar de fondos pastel */
+.bolsa { background: var(--tarjeta); border: 1px solid var(--borde); border-top: 3px solid var(--turq); border-radius: 14px; }
+.bolsa.resurtido { background: var(--tarjeta); border-top-color: var(--naranja); }
+.bolsa.ganancias { background: var(--tarjeta); border-top-color: var(--verde); }
+.bolsa.fondo { background: var(--tarjeta); border-top-color: var(--amarillo); }
+.bolsa strong { font-size: 17px; font-weight: 650; }
+
+/* Montos y mini tarjetas */
+.cred-total strong { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.mini { border-radius: 14px; }
+.mini strong { font-size: 16px; font-weight: 650; }
+.tx-monto { font-size: 15px; font-weight: 650; }
+
+/* Iconos de categorias: una sola tinta sobre un fondo suave del mismo color */
+.cat-dot { background: color-mix(in srgb, var(--c) 15%, transparent); color: color-mix(in srgb, var(--c) 78%, #000); font-size: 0; }
+:root[data-tema="oscuro"] .cat-dot { background: color-mix(in srgb, var(--c) 22%, transparent); color: color-mix(in srgb, var(--c) 80%, #fff); }
+.cat-op { border-radius: 16px; }
+.cat-op.nueva .cat-dot { background: var(--gris-claro) !important; color: var(--suave); }
+.cat-op.on { background: var(--turq-claro); border-color: var(--turq); }
+.iconos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.icono-op { height: 44px; border-radius: 12px; border: 1.5px solid var(--borde); background: var(--tarjeta); color: var(--c, var(--turq)); display: grid; place-items: center; }
+.icono-op.on { border-color: var(--c, var(--turq)); background: color-mix(in srgb, var(--c, var(--turq)) 14%, transparent); }
+
+/* Formularios y controles */
+.campo input, .campo select { border-radius: 13px; padding: 13px; border-width: 1px; }
+.campo > span:first-child { font-weight: 600; }
+.monto-input { font-family: var(--f-display); font-size: 28px; font-weight: 650; letter-spacing: -0.02em; }
+.segmentos { border-radius: 14px; }
+.segmentos button.on { font-weight: 700; }
+.btn.grande { border-radius: 16px; font-weight: 700; }
+
+/* Navegacion inferior */
+.bottom-nav { border-top: 1px solid var(--borde); box-shadow: 0 -8px 24px -16px rgba(10, 40, 40, .25); }
+.nav-btn { font-size: 11px; }
+.nav-btn.activo { color: var(--turq-osc); }
+.nav-btn.principal svg { border-radius: 18px; box-shadow: 0 8px 16px -6px rgba(232, 67, 147, .55); }

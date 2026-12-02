@@ -42,6 +42,8 @@ Registrar ingresos, egresos y transferencias para que la aplicación muestre en 
 - **Pago de tarjeta**: es una transferencia que libera crédito.
 - **Tope mensual en tarjetas**: editable. Descuenta lo gastado y las mensualidades activas.
 - **Categorías y subcategorías personalizables**: se crean, editan y eliminan para ingresos y egresos, incluso desde el formulario de un movimiento.
+- **Iconos en las categorías**: cada categoría tiene un icono de una sola tinta que se elige al crearla o editarla (sin emojis).
+- **Modo oscuro**: botón en el encabezado; recuerda tu elección y, la primera vez, sigue el modo del teléfono.
 - **Guía de uso**: al abrir la app por primera vez aparece una guía de 5 pantallas, y se puede volver a ver con el botón «?». El inicio avisa si falta el cierre del día.
 - **Agregar o quitar opciones sin salir del formulario**: en un movimiento se pueden crear bolsas, personas, cuentas y tarjetas nuevas, y quitar las que no tengan movimientos. Las bolsas base (resurtido, ganancias y fondo) se pueden renombrar pero no quitar.
 - **Personal del negocio** (Paola, Cinthia, Ana y Judith): editable. Al pagar a una trabajadora se elige a quién, y el resumen muestra el total pagado a cada una.
