@@ -50,6 +50,15 @@ Registrar ingresos, egresos y transferencias para que la aplicación muestre en 
 - **Resumen**: gráfica de egresos por categoría, ingresos contra egresos por semana, ventas y ganancia del mes.
 - **Ajustes**: cuentas de efectivo y débito, saldo inicial de las bolsas, exportar CSV y restaurar datos de ejemplo.
 
+## Instalar en el celular
+
+JuCa es una aplicación web instalable (PWA): se abre en pantalla completa, con su icono, y funciona sin internet.
+
+- **Android (Chrome):** abre el enlace de la demo, toca el menú de los tres puntos y elige **Instalar aplicación** o **Agregar a la pantalla principal**.
+- **iPhone (Safari):** abre el enlace, toca **Compartir** y elige **Agregar a inicio**.
+
+Los datos se guardan en el celular donde se usa la app (no se sincronizan con otros dispositivos). En Ajustes se pueden exportar a CSV.
+
 ## Tecnologías utilizadas
 
 | Tecnología | Uso |
@@ -60,6 +69,7 @@ Registrar ingresos, egresos y transferencias para que la aplicación muestre en 
 | CSS (sin librerías) | Diseño móvil, gráficas en SVG hechas a mano |
 | localStorage | Los datos se guardan en el navegador, sin servidor |
 | Node test runner | Pruebas de la lógica de dinero |
+| PWA (manifest y service worker) | Instalación en el celular y uso sin internet |
 | GitHub y Vercel | Control de versiones y despliegue |
 
 ## Herramientas de IA utilizadas y cómo se usó
