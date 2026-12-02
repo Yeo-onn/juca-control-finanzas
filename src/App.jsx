@@ -5,6 +5,7 @@ import BottomNav from './components/BottomNav'
 import Footer from './components/Footer'
 import Pronto from './components/Pronto'
 import Inicio from './screens/Inicio'
+import Movimientos from './screens/Movimientos'
 import Nuevo from './screens/Nuevo'
 import Cierre from './screens/Cierre'
 import Tarjetas from './screens/Tarjetas'
@@ -52,7 +53,16 @@ export default function App() {
       <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} />
       <main className="contenido">
         {pantalla === 'inicio' && <Inicio state={state} onIr={ir} onAbrir={abrirDetalle} />}
-        {pantalla === 'movimientos' && <Pronto nombre={titulo} />}
+        {pantalla === 'movimientos' && (
+          <Movimientos
+            state={state}
+            detalleId={detalleId}
+            onAbrir={setDetalleId}
+            onCerrar={() => setDetalleId(null)}
+            onEditar={(m) => ir('nuevo', { mov: m })}
+            onEliminar={(id) => { store.eliminarMovimiento(id); setDetalleId(null) }}
+          />
+        )}
         {pantalla === 'nuevo' && <Nuevo key={formKey} state={state} init={init} onGuardar={guardarMovimiento} actions={store} />}
         {pantalla === 'cierre' && <Cierre state={state} onGuardar={store.agregarCierre} />}
         {pantalla === 'tarjetas' && <Tarjetas state={state} onIr={ir} actions={store} />}
