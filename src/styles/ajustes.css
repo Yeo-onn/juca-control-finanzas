@@ -1,0 +1,9 @@
+.fila-edit { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.fila-edit:last-child { border-bottom: 0; }
+.fila-edit > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.fila-edit small { color: var(--suave); font-size: 12px; }
+.chips-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip-sub { display: inline-flex; align-items: center; gap: 4px; background: var(--turq-claro); color: var(--turq-osc); border-radius: 999px; padding: 4px 6px 4px 10px; font-size: 12.5px; font-weight: 700; }
+.chip-sub button { width: 18px; height: 18px; border-radius: 50%; background: rgba(0,0,0,.08); font-size: 11px; line-height: 1; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.swatch { width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0; }

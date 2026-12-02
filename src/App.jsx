@@ -3,13 +3,13 @@ import useStore from './hooks/useStore'
 import Header from './components/Header'
 import BottomNav from './components/BottomNav'
 import Footer from './components/Footer'
-import Pronto from './components/Pronto'
 import Inicio from './screens/Inicio'
 import Movimientos from './screens/Movimientos'
 import Nuevo from './screens/Nuevo'
 import Cierre from './screens/Cierre'
 import Tarjetas from './screens/Tarjetas'
 import Resumen from './screens/Resumen'
+import Ajustes from './screens/Ajustes'
 
 const TITULOS = {
   inicio: ['Inicio', '¿Cuánto tengo ahorita?'],
@@ -68,7 +68,7 @@ export default function App() {
         {pantalla === 'cierre' && <Cierre state={state} onGuardar={store.agregarCierre} />}
         {pantalla === 'tarjetas' && <Tarjetas state={state} onIr={ir} actions={store} />}
         {pantalla === 'resumen' && <Resumen state={state} />}
-        {pantalla === 'ajustes' && <Pronto nombre={titulo} />}
+        {pantalla === 'ajustes' && <Ajustes state={state} actions={store} />}
         <Footer />
       </main>
       <BottomNav actual={pantalla} onChange={ir} />

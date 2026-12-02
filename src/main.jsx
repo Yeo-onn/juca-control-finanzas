@@ -8,6 +8,7 @@ import './styles/forms.css'
 import './styles/tarjetas.css'
 import './styles/movimientos.css'
 import './styles/resumen.css'
+import './styles/ajustes.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
