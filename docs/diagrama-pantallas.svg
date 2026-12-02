@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1300" width="1900" height="1300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6f74"/></marker></defs>
+<rect width="1900" height="1300" fill="#f3f7f7"/>
+<text x="40" y="52" font-size="30" font-weight="800" fill="#0a6f6b">JuCa: Control de finanzas · Diagrama de funcionamiento de pantallas</text>
+<text x="40" y="80" font-size="15" fill="#5b6f74">App de control de dinero para Botanas Cuenca. Flechas continuas: navegación. Flechas punteadas: lectura o escritura de datos.</text>
+<rect x="40" y="105" width="1820" height="62" rx="14" fill="#fff" stroke="#0e8f8a" stroke-width="2"/>
+<text x="58" y="142" font-size="15" font-weight="700" fill="#0a6f6b">BARRA INFERIOR (siempre visible)</text>
+<rect x="430" y="119" width="230" height="34" rx="17.0" fill="#0e8f8a"/>
+<text x="545.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Inicio</text>
+<rect x="690" y="119" width="230" height="34" rx="17.0" fill="#0e8f8a"/>
+<text x="805.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Movimientos</text>
+<rect x="950" y="119" width="230" height="34" rx="17.0" fill="#e84393"/>
+<text x="1065.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">+ Nuevo</text>
+<rect x="1210" y="119" width="230" height="34" rx="17.0" fill="#f26a2e"/>
+<text x="1325.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Cierre del día</text>
+<rect x="1470" y="119" width="230" height="34" rx="17.0" fill="#0e8f8a"/>
+<text x="1585.0" y="141.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Tarjetas</text>
+<rect x="40" y="215" width="380" height="300" rx="14" fill="#fff" stroke="#0e8f8a" stroke-width="2.5"/>
+<path d="M40 229 a14 14 0 0 1 14 -14 h352 a14 14 0 0 1 14 14 v26 h-380 z" fill="#0e8f8a"/>
+<text x="230.0" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">INICIO · ¿Cuánto tengo?</text>
+<text x="54" y="277" font-size="14" fill="#14262b">• Efectivo + débito = disponible ahora</text>
+<text x="54" y="299" font-size="14" fill="#14262b">• Crédito disponible por tarjeta y total</text>
+<text x="54" y="321" font-size="14" fill="#14262b">• Bolsas: resurtido · ganancias · fondo</text>
+<text x="54" y="343" font-size="14" fill="#14262b">• Tope mensual en tarjetas: lo que queda</text>
+<text x="54" y="365" font-size="14" fill="#14262b">• Últimos movimientos</text>
+<text x="54" y="387" font-size="14" fill="#14262b">• Botones: Egreso / Ingreso / Transferencia</text>
+<text x="54" y="409" font-size="14" fill="#14262b">• Botón: Ver resumen</text>
+<text x="54" y="431" font-size="14" fill="#14262b">• Engrane: Ajustes</text>
+<rect x="40" y="590" width="380" height="250" rx="14" fill="#fff" stroke="#f26a2e" stroke-width="2.5"/>
+<path d="M40 604 a14 14 0 0 1 14 -14 h352 a14 14 0 0 1 14 14 v26 h-380 z" fill="#f26a2e"/>
+<text x="230.0" y="617" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">CIERRE DEL DÍA</text>
+<text x="54" y="652" font-size="14" fill="#14262b">• Entrada: venta total del día</text>
+<text x="54" y="674" font-size="14" fill="#14262b">• Entrada: ganancia del día (del sistema)</text>
+<text x="54" y="696" font-size="14" fill="#14262b">• Entrada: cuánto se separó</text>
+<text x="54" y="718" font-size="14" fill="#14262b">• Salida: reparte en bolsas</text>
+<text x="54" y="740" font-size="14" fill="#14262b">•    resurtido / ganancias / fondo</text>
+<text x="54" y="762" font-size="14" fill="#14262b">• Ej: venta 6,000 − separado 4,000</text>
+<text x="54" y="784" font-size="14" fill="#14262b">•    = fondo 2,000</text>
+<rect x="520" y="215" width="400" height="300" rx="14" fill="#fff" stroke="#0e8f8a" stroke-width="2.5"/>
+<path d="M520 229 a14 14 0 0 1 14 -14 h372 a14 14 0 0 1 14 14 v26 h-400 z" fill="#0e8f8a"/>
+<text x="720.0" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">MOVIMIENTOS</text>
+<text x="534" y="277" font-size="14" fill="#14262b">• Historial agrupado por día</text>
+<text x="534" y="299" font-size="14" fill="#14262b">• Vista de calendario</text>
+<text x="534" y="321" font-size="14" fill="#14262b">• Búsqueda y filtros (tipo, cuenta, bolsa)</text>
+<text x="534" y="343" font-size="14" fill="#14262b">• Cada fila: categoría, monto, medio de pago</text>
+<text x="534" y="365" font-size="14" fill="#14262b">• Toca una fila para ver detalle</text>
+<text x="534" y="387" font-size="14" fill="#14262b">• Totales del periodo</text>
+<rect x="520" y="590" width="400" height="250" rx="14" fill="#fff" stroke="#0a6f6b" stroke-width="2.5"/>
+<path d="M520 604 a14 14 0 0 1 14 -14 h372 a14 14 0 0 1 14 14 v26 h-400 z" fill="#0a6f6b"/>
+<text x="720.0" y="617" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">DETALLE DEL MOVIMIENTO</text>
+<text x="534" y="652" font-size="14" fill="#14262b">• Monto, categoría, subcategoría</text>
+<text x="534" y="674" font-size="14" fill="#14262b">• Medio de pago y bolsa</text>
+<text x="534" y="696" font-size="14" fill="#14262b">• Fecha y nota (quién cobró, tienda)</text>
+<text x="534" y="718" font-size="14" fill="#14262b">• Acciones: Editar · Eliminar</text>
+<rect x="1020" y="215" width="400" height="300" rx="14" fill="#fff" stroke="#e84393" stroke-width="2.5"/>
+<path d="M1020 229 a14 14 0 0 1 14 -14 h372 a14 14 0 0 1 14 14 v26 h-400 z" fill="#e84393"/>
+<text x="1220.0" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">NUEVO MOVIMIENTO (formulario)</text>
+<text x="1034" y="277" font-size="14" fill="#14262b">• Tipo: Egreso · Ingreso · Transferencia</text>
+<text x="1034" y="299" font-size="14" fill="#14262b">• Monto y fecha</text>
+<text x="1034" y="321" font-size="14" fill="#14262b">• Categoría / subcategoría (+ crear nueva)</text>
+<text x="1034" y="343" font-size="14" fill="#14262b">• Medio de pago: efectivo, débito o crédito</text>
+<text x="1034" y="365" font-size="14" fill="#14262b">• Bolsa: resurtido / ganancias / fondo</text>
+<text x="1034" y="387" font-size="14" fill="#14262b">• Si es pago a trabajadora: elegir a quién</text>
+<text x="1034" y="409" font-size="14" fill="#14262b">• Validación de campos</text>
+<rect x="1020" y="590" width="400" height="250" rx="14" fill="#fff" stroke="#fdb92b" stroke-width="2.5"/>
+<path d="M1020 604 a14 14 0 0 1 14 -14 h372 a14 14 0 0 1 14 14 v26 h-400 z" fill="#fdb92b"/>
+<text x="1220.0" y="617" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ALERTA: TE PASASTE DE LO SEPARADO</text>
+<text x="1034" y="652" font-size="14" fill="#14262b">• Avisa cuánto falta en la bolsa</text>
+<text x="1034" y="674" font-size="14" fill="#14262b">• Opción 1: descontar de ganancias</text>
+<text x="1034" y="696" font-size="14" fill="#14262b">• Opción 2: descontar del fondo</text>
+<text x="1034" y="718" font-size="14" fill="#14262b">• Opción 3: guardar tal cual</text>
+<rect x="1500" y="215" width="360" height="300" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M1500 229 a14 14 0 0 1 14 -14 h332 a14 14 0 0 1 14 14 v26 h-360 z" fill="#16a34a"/>
+<text x="1680.0" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">TARJETAS DE CRÉDITO</text>
+<text x="1514" y="277" font-size="14" fill="#14262b">• Agregar, editar o quitar tarjetas</text>
+<text x="1514" y="299" font-size="14" fill="#14262b">• (las que tú tengas, no un número fijo)</text>
+<text x="1514" y="321" font-size="14" fill="#14262b">• Cada una: nombre, límite, día de corte</text>
+<text x="1514" y="343" font-size="14" fill="#14262b">•    y día de pago</text>
+<text x="1514" y="365" font-size="14" fill="#14262b">• Disponible = límite − usado − meses</text>
+<text x="1514" y="387" font-size="14" fill="#14262b">• Próximo corte y pago (días que faltan)</text>
+<text x="1514" y="409" font-size="14" fill="#14262b">• Compras a meses activas por tarjeta</text>
+<text x="1514" y="431" font-size="14" fill="#14262b">• Tope mensual − mensualidades − gastos</text>
+<text x="1514" y="453" font-size="14" fill="#14262b">• Botones: Nueva compra · Pagar tarjeta</text>
+<rect x="1500" y="590" width="360" height="250" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M1500 604 a14 14 0 0 1 14 -14 h332 a14 14 0 0 1 14 14 v26 h-360 z" fill="#16a34a"/>
+<text x="1680.0" y="617" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">COMPRA EN TARJETA</text>
+<text x="1514" y="652" font-size="14" fill="#14262b">• Elige la tarjeta</text>
+<text x="1514" y="674" font-size="14" fill="#14262b">• Compra normal o a meses</text>
+<text x="1514" y="696" font-size="14" fill="#14262b">• Monto, nº de meses y mensualidad</text>
+<text x="1514" y="718" font-size="14" fill="#14262b">• Resta del crédito disponible de la tarjeta</text>
+<text x="1514" y="740" font-size="14" fill="#14262b">• La mensualidad cuenta al tope mensual</text>
+<text x="1514" y="762" font-size="14" fill="#14262b">• Al pagar la tarjeta se libera el crédito</text>
+<rect x="520" y="915" width="400" height="310" rx="14" fill="#fff" stroke="#0a6f6b" stroke-width="2.5"/>
+<path d="M520 929 a14 14 0 0 1 14 -14 h372 a14 14 0 0 1 14 14 v26 h-400 z" fill="#0a6f6b"/>
+<text x="720.0" y="942" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">AJUSTES</text>
+<text x="534" y="977" font-size="14" fill="#14262b">• Categorías: crear, editar, borrar</text>
+<text x="534" y="999" font-size="14" fill="#14262b">• Subcategorías</text>
+<text x="534" y="1021" font-size="14" fill="#14262b">• Personal: Paola, Cinthia, Ana, Judith</text>
+<text x="534" y="1043" font-size="14" fill="#14262b">•   (agregar, quitar, editar)</text>
+<text x="534" y="1065" font-size="14" fill="#14262b">• Cuentas y bolsas, saldos iniciales</text>
+<text x="534" y="1087" font-size="14" fill="#14262b">• Tope mensual en tarjetas</text>
+<text x="534" y="1109" font-size="14" fill="#14262b">• Exportar CSV · Restaurar datos</text>
+<rect x="1020" y="915" width="400" height="250" rx="14" fill="#fff" stroke="#0e8f8a" stroke-width="2.5"/>
+<path d="M1020 929 a14 14 0 0 1 14 -14 h372 a14 14 0 0 1 14 14 v26 h-400 z" fill="#0e8f8a"/>
+<text x="1220.0" y="942" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">RESUMEN</text>
+<text x="1034" y="977" font-size="14" fill="#14262b">• Se abre con Ver resumen en Inicio</text>
+<text x="1034" y="999" font-size="14" fill="#14262b">• Navegación por mes</text>
+<text x="1034" y="1021" font-size="14" fill="#14262b">• Gastos por categoría (gráfica)</text>
+<text x="1034" y="1043" font-size="14" fill="#14262b">• Ingresos vs egresos por semana</text>
+<text x="1034" y="1065" font-size="14" fill="#14262b">• Ventas vs ganancia · pago por trabajadora</text>
+<rect x="40" y="915" width="380" height="250" rx="14" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+<path d="M40 929 a14 14 0 0 1 14 -14 h352 a14 14 0 0 1 14 14 v26 h-380 z" fill="#64748b"/>
+<text x="230.0" y="942" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">DATOS (localStorage)</text>
+<text x="54" y="977" font-size="14" fill="#14262b">• Movimientos</text>
+<text x="54" y="999" font-size="14" fill="#14262b">• Cuentas y bolsas</text>
+<text x="54" y="1021" font-size="14" fill="#14262b">• Tarjetas y compras a meses</text>
+<text x="54" y="1043" font-size="14" fill="#14262b">• Categorías y personal</text>
+<text x="54" y="1065" font-size="14" fill="#14262b">• Se guardan en el navegador</text>
+<path d="M420 330 L520 330" fill="none" stroke="#5b6f74" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="430.6" y="300" width="78.8" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="470" y="316" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">ver todos</text>
+<path d="M1020 330 L920 330" fill="none" stroke="#5b6f74" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="927.0" y="340" width="86.0" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="970" y="356" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">al guardar</text>
+<path d="M230 515 L230 590" fill="none" stroke="#5b6f74" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="172.6" y="540" width="114.8" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="230" y="556" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">pestaña Cierre</text>
+<path d="M110 590 L110 515" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="77.8" y="560" width="64.4" height="22" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+<text x="110" y="576" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">guardar</text>
+<path d="M720 515 L720 590" fill="none" stroke="#5b6f74" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="680.6" y="540" width="78.8" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="720" y="556" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">toca fila</text>
+<path d="M1220 515 L1220 590" fill="none" stroke="#fdb92b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1180.6" y="540" width="78.8" height="22" rx="6" fill="#fff" stroke="#fdb92b" stroke-width="1"/>
+<text x="1220" y="556" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">si excede</text>
+<path d="M1020 650 L970 650 L970 480 L920 480" fill="none" stroke="#fdb92b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="941.4" y="553" width="57.2" height="22" rx="6" fill="#fff" stroke="#fdb92b" stroke-width="1"/>
+<text x="970" y="569" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">guarda</text>
+<path d="M1500 330 L1420 330" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1406.2" y="300" width="107.60000000000001" height="22" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+<text x="1460" y="316" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">Pagar tarjeta</text>
+<path d="M1680 515 L1680 590" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1629.8" y="540" width="100.4" height="22" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+<text x="1680" y="556" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">Nueva compra</text>
+<path d="M1560 590 L1560 515" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1527.8" y="560" width="64.4" height="22" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+<text x="1560" y="576" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">guardar</text>
+<path d="M230 215 L230 188 L1220 188 L1220 215" fill="none" stroke="#e84393" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="470" y="177" width="500" height="22" rx="6" fill="#fff" stroke="#e84393"/><text x="720" y="193" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e84393">Egreso / Ingreso / Transferencia</text>
+<path d="M230 840 L230 915" fill="none" stroke="#5b6f74" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<rect x="176.2" y="866" width="107.60000000000001" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="230" y="882" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">lee y escribe</text>
+<path d="M520 980 L420 980" fill="none" stroke="#5b6f74" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<rect x="445.0" y="950" width="50.0" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="470" y="966" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">edita</text>
+<path d="M420 470 L470 470 L470 1100 L520 1100" fill="none" stroke="#0a6f6b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="437.8" y="788" width="64.4" height="22" rx="6" fill="#fff" stroke="#0a6f6b" stroke-width="1"/>
+<text x="470" y="804" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">engrane</text>
+<path d="M1220 1165 L1220 1255 L230 1255 L230 1165" fill="none" stroke="#5b6f74" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<rect x="601.4" y="1243" width="237.20000000000002" height="22" rx="6" fill="#fff" stroke="#5b6f74" stroke-width="1"/>
+<text x="720" y="1259" text-anchor="middle" font-size="12.5" fill="#14262b" font-weight="600">lee los datos para las gráficas</text>
+</svg>
