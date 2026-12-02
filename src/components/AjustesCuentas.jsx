@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from './Icon'
+import { BOLSAS_BASE, NuevaBolsa } from './OpcionesInline'
 import { saldoCuenta } from '../utils/finanzas'
 import { money, moneyShort } from '../utils/format'
 
@@ -9,6 +10,7 @@ export default function AjustesCuentas({ state, actions }) {
   const [tipo, setTipo] = useState('debito')
   const [saldo, setSaldo] = useState('')
   const [aviso, setAviso] = useState('')
+  const [altaBolsa, setAltaBolsa] = useState(false)
 
   const agregar = (e) => {
     e.preventDefault()
@@ -21,6 +23,12 @@ export default function AjustesCuentas({ state, actions }) {
     const usada = movimientos.some((m) => m.medio === `cuenta:${c.id}` || m.origen === `cuenta:${c.id}` || m.destino === `cuenta:${c.id}`)
     if (usada) return setAviso(`«${c.nombre}» tiene movimientos y no se puede eliminar.`)
     actions.eliminarCuenta(c.id)
+  }
+
+  const quitarBolsa = (b) => {
+    const enUso = movimientos.some((m) => m.asig?.some((a) => a.bolsa === b.id) || m.origen === `bolsa:${b.id}` || m.destino === `bolsa:${b.id}`)
+    if (enUso) return setAviso(`«${b.nombre}» tiene movimientos y no se puede quitar.`)
+    actions.eliminarBolsa(b.id)
   }
 
   return (
@@ -50,14 +58,23 @@ export default function AjustesCuentas({ state, actions }) {
       </form>
 
       <section className="card form">
-        <h2>Saldo inicial de las bolsas</h2>
-        <p className="ayuda">Lo que ya tenías separado antes de empezar a usar JuCa.</p>
+        <h2>Bolsas de dinero</h2>
+        <p className="ayuda">Cambia el nombre o el saldo inicial. Resurtido, ganancias y fondo se pueden renombrar pero no quitar, porque el cierre del día reparte en ellas. Las que tú crees sí se pueden quitar.</p>
         {bolsas.map((b) => (
-          <label className="campo" key={b.id}>
-            <span>{b.nombre}</span>
-            <input type="number" inputMode="decimal" defaultValue={b.saldoInicial} onBlur={(e) => actions.setSaldoBolsa(b.id, Number(e.target.value) || 0)} />
-          </label>
+          <div className="fila-bolsa" key={b.id}>
+            <label className="campo"><span>Nombre</span>
+              <input defaultValue={b.nombre} maxLength={30} onBlur={(e) => e.target.value.trim() && actions.guardarBolsa({ id: b.id, nombre: e.target.value.trim() })} />
+            </label>
+            <label className="campo"><span>Saldo inicial</span>
+              <input type="number" inputMode="decimal" defaultValue={b.saldoInicial} onBlur={(e) => actions.setSaldoBolsa(b.id, Number(e.target.value) || 0)} />
+            </label>
+            {!BOLSAS_BASE.includes(b.id) && (
+              <button type="button" className="icon-btn" onClick={() => quitarBolsa(b)} aria-label={`Quitar ${b.nombre}`}><Icon name="trash" size={18} /></button>
+            )}
+          </div>
         ))}
+        <button type="button" className="link" style={{ textAlign: 'left' }} onClick={() => setAltaBolsa((v) => !v)}>+ Nueva bolsa</button>
+        {altaBolsa && <NuevaBolsa onCrear={(b) => actions.guardarBolsa(b)} onCerrar={() => setAltaBolsa(false)} />}
       </section>
     </>
   )

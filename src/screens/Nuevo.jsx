@@ -2,6 +2,7 @@ import { useState } from 'react'
 import CatDot from '../components/CatDot'
 import AlertaBolsa from '../components/AlertaBolsa'
 import { NuevaCategoria, NuevaSub } from '../components/CategoriaInline'
+import { BOLSAS_BASE, NuevaBolsa, NuevaPersona, NuevoMedio } from '../components/OpcionesInline'
 import { disponibleTarjeta, faltanteBolsa, repartirEgreso, saldoBolsa, saldoCuenta } from '../utils/finanzas'
 import { money, monthKey, todayISO } from '../utils/format'
 
@@ -40,6 +41,10 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
   const [altaCat, setAltaCat] = useState(false)
   const [altaSub, setAltaSub] = useState(false)
   const [alerta, setAlerta] = useState(null)
+  const [altaBolsa, setAltaBolsa] = useState(false)
+  const [altaPers, setAltaPers] = useState(false)
+  const [altaMedio, setAltaMedio] = useState(false)
+  const [aviso, setAviso] = useState('')
 
   const n = Number(monto)
   const cats = categorias[tipo] || []
@@ -116,6 +121,26 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
     guardar(construir(asig))
   }
 
+  const usado = (ref) => movimientos.some((m) => m.medio === ref || m.origen === ref || m.destino === ref)
+  const quitarBolsa = () => {
+    if (BOLSAS_BASE.includes(bolsa)) return setAviso('Las bolsas de resurtido, ganancias y fondo no se pueden quitar porque las usa el cierre del día. Sí puedes renombrarlas en Ajustes.')
+    const enUso = movimientos.some((m) => m.asig?.some((a) => a.bolsa === bolsa) || usado(`bolsa:${bolsa}`))
+    if (enUso) return setAviso(`«${bolsaSel.nombre}» tiene movimientos y no se puede quitar.`)
+    actions.eliminarBolsa(bolsa); setBolsa(''); setAviso('Bolsa quitada.')
+  }
+  const quitarPersona = () => {
+    const p = personal.find((x) => x.id === personalId)
+    actions.eliminarPersona(personalId); setPersonalId(''); setAviso(`«${p?.nombre}» ya no aparece en la lista.`)
+  }
+  const quitarMedio = () => {
+    if (!usadoMedio) return
+    const [k, id] = medio.split(':')
+    if (usado(medio)) return setAviso('Ese medio de pago tiene movimientos y no se puede quitar.')
+    if (k === 'cuenta') actions.eliminarCuenta(id); else actions.eliminarTarjeta(id)
+    setMedio(`cuenta:${cuentas.find((c) => c.id !== id)?.id || ''}`); setAviso('Medio de pago quitado.')
+  }
+  const usadoMedio = Boolean(medio)
+
   const opcionesMedio = (soloCuentas) => (
     <>
       <optgroup label="Efectivo y débito">
@@ -135,14 +160,14 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
         <div className="segmentos grande">
           {['egreso', 'ingreso', 'transferencia'].map((t) => (
             <button type="button" key={t} className={tipo === t ? `on ${t}` : ''} onClick={() => cambiarTipo(t)}>
-              {t === 'egreso' ? 'Egreso' : t === 'ingreso' ? 'Ingreso' : 'Transferencia'}
+              {t === 'egreso' ? 'Gasto' : t === 'ingreso' ? 'Ingreso' : 'Transferencia'}
             </button>
           ))}
         </div>
       )}
 
       <label className="campo">
-        <span>Monto (MXN)</span>
+        <span>¿Cuánto fue? (MXN)</span>
         <input type="number" inputMode="decimal" step="0.01" min="0" placeholder="0.00" value={monto} onChange={(e) => setMonto(e.target.value)} className="monto-input" />
         {errores.monto && <em className="error">{errores.monto}</em>}
       </label>
@@ -173,6 +198,14 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
             <span className="ayuda">{textoMedio(destino)}</span>
             {errores.destino && <em className="error">{errores.destino}</em>}
           </label>
+          <span className="opc-acciones">
+            <button type="button" className="link" onClick={() => setAltaMedio((v) => !v)}>
+              {subtipo === 'bolsas' ? '+ Nueva bolsa' : '+ Agregar cuenta o tarjeta'}
+            </button>
+          </span>
+          {altaMedio && (subtipo === 'bolsas'
+            ? <NuevaBolsa onCrear={(b) => actions.guardarBolsa(b)} onCerrar={() => setAltaMedio(false)} />
+            : <NuevoMedio soloCuentas={subtipo === 'cuentas'} onCrearCuenta={(c) => actions.guardarCuenta(c)} onCrearTarjeta={(t) => actions.guardarTarjeta(t)} onCerrar={() => setAltaMedio(false)} />)}
           {subtipo === 'pagoTarjeta' && <p className="ayuda">Al pagar la tarjeta se libera ese monto de tu crédito disponible.</p>}
         </>
       )}
@@ -180,7 +213,7 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
       {tipo !== 'transferencia' && (
         <>
           <div className="campo">
-            <span>Categoría</span>
+            <span>¿En qué fue? (categoría)</span>
             <div className="cat-grid">
               {cats.map((c) => (
                 <button type="button" key={c.id} className={`cat-op ${categoriaId === c.id ? 'on' : ''}`} onClick={() => elegirCategoria(c.id)}>
@@ -223,16 +256,33 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
                 {personal.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
               </select>
               {errores.personal && <em className="error">{errores.personal}</em>}
+              <span className="opc-acciones">
+                <button type="button" className="link" onClick={() => setAltaPers((v) => !v)}>+ Agregar persona</button>
+                {personalId && <button type="button" className="link quitar" onClick={quitarPersona}>Quitar esta persona</button>}
+              </span>
+              {altaPers && <NuevaPersona onCrear={(p) => setPersonalId(actions.guardarPersona(p))} onCerrar={() => setAltaPers(false)} />}
             </label>
           )}
 
           <label className="campo">
-            <span>{tipo === 'egreso' ? 'Medio de pago' : 'Dónde entró el dinero'}</span>
+            <span>{tipo === 'egreso' ? '¿Con qué pagaste?' : '¿Dónde entró el dinero?'}</span>
             <select value={medio} onChange={(e) => { setMedio(e.target.value); if (!e.target.value.startsWith('tarjeta:')) setAMeses(false) }}>
               {opcionesMedio(tipo === 'ingreso')}
             </select>
             <span className="ayuda">{textoMedio(medio)}</span>
             {errores.medio && <em className="error">{errores.medio}</em>}
+            <span className="opc-acciones">
+              <button type="button" className="link" onClick={() => setAltaMedio((v) => !v)}>+ Agregar cuenta o tarjeta</button>
+              <button type="button" className="link quitar" onClick={quitarMedio}>Quitar este medio</button>
+            </span>
+            {altaMedio && (
+              <NuevoMedio
+                soloCuentas={tipo === 'ingreso'}
+                onCrearCuenta={(c) => setMedio(`cuenta:${actions.guardarCuenta(c)}`)}
+                onCrearTarjeta={(t) => setMedio(`tarjeta:${actions.guardarTarjeta(t)}`)}
+                onCerrar={() => setAltaMedio(false)}
+              />
+            )}
           </label>
 
           {tipo === 'egreso' && esTarjeta && (
@@ -259,16 +309,23 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
           )}
 
           <label className="campo">
-            <span>{tipo === 'egreso' ? 'Bolsa de donde sale' : 'Bolsa a la que entra (opcional)'}</span>
+            <span>{tipo === 'egreso' ? '¿De qué bolsa sale este gasto?' : '¿A qué bolsa entra? (opcional)'}</span>
             <select value={bolsa} onChange={(e) => setBolsa(e.target.value)}>
               <option value="">{tipo === 'egreso' ? 'Elige una bolsa' : 'Sin bolsa'}</option>
               {bolsas.map((b) => <option key={b.id} value={b.id}>{b.nombre}</option>)}
             </select>
+            {!bolsaSel && tipo === 'egreso' && <span className="ayuda">La bolsa es el dinero separado para algo: resurtido, ganancias o fondo de caja.</span>}
             {bolsaSel && <span className={`ayuda ${faltaLive > 0 ? 'alerta' : ''}`}>
               {faltaLive > 0 ? `Ojo: en esta bolsa hay ${money(Math.max(saldoSel, 0))} y faltan ${money(faltaLive)}.` : `Disponible en la bolsa: ${money(saldoSel)}`}
             </span>}
             {errores.bolsa && <em className="error">{errores.bolsa}</em>}
+            <span className="opc-acciones">
+              <button type="button" className="link" onClick={() => setAltaBolsa((v) => !v)}>+ Nueva bolsa</button>
+              {bolsaSel && <button type="button" className="link quitar" onClick={quitarBolsa}>Quitar esta bolsa</button>}
+            </span>
+            {altaBolsa && <NuevaBolsa onCrear={(b) => setBolsa(actions.guardarBolsa(b))} onCerrar={() => setAltaBolsa(false)} />}
           </label>
+          {aviso && <p className="aviso" role="status">{aviso}</p>}
         </>
       )}
 
@@ -284,7 +341,7 @@ export default function Nuevo({ state, init = {}, onGuardar, actions }) {
       </label>
 
       <button type="submit" className={`btn grande ${tipo === 'transferencia' ? '' : tipo}`}>
-        {editando ? 'Guardar cambios' : tipo === 'egreso' ? 'Guardar egreso' : tipo === 'ingreso' ? 'Guardar ingreso' : 'Guardar transferencia'}
+        {editando ? 'Guardar cambios' : tipo === 'egreso' ? 'Guardar gasto' : tipo === 'ingreso' ? 'Guardar ingreso' : 'Guardar transferencia'}
       </button>
 
       {alerta && (

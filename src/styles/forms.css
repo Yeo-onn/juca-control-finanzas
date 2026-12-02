@@ -42,3 +42,8 @@
 .opciones .btn { justify-content: flex-start; text-align: left; }
 
 .acciones2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.opc-acciones { display: flex; gap: 16px; flex-wrap: wrap; }
+.opc-acciones .link { text-align: left; }
+.link.quitar { color: #dc2626; }
+.fila-bolsa { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }

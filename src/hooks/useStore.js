@@ -44,18 +44,30 @@ export default function useStore() {
   }), [])
 
   /* Cuentas (efectivo y débito) */
-  const guardarCuenta = useCallback((c) => set((s) => ({
-    cuentas: c.id ? s.cuentas.map((x) => (x.id === c.id ? c : x)) : [...s.cuentas, { ...c, id: uid('cta') }],
-  })), [])
+  // Las funciones de guardar regresan el id para poder seleccionar lo recién creado
+  const guardarCuenta = useCallback((c) => {
+    const id = c.id || uid('cta')
+    set((s) => ({ cuentas: c.id ? s.cuentas.map((x) => (x.id === c.id ? c : x)) : [...s.cuentas, { ...c, id }] }))
+    return id
+  }, [])
   const eliminarCuenta = useCallback((id) => set((s) => ({ cuentas: s.cuentas.filter((c) => c.id !== id) })), [])
 
   /* Tarjetas de crédito */
-  const guardarTarjeta = useCallback((t) => set((s) => ({
-    tarjetas: t.id ? s.tarjetas.map((x) => (x.id === t.id ? t : x)) : [...s.tarjetas, { ...t, id: uid('tc') }],
-  })), [])
+  const guardarTarjeta = useCallback((t) => {
+    const id = t.id || uid('tc')
+    set((s) => ({ tarjetas: t.id ? s.tarjetas.map((x) => (x.id === t.id ? t : x)) : [...s.tarjetas, { ...t, id }] }))
+    return id
+  }, [])
   const eliminarTarjeta = useCallback((id) => set((s) => ({ tarjetas: s.tarjetas.filter((t) => t.id !== id) })), [])
 
   const setTope = useCallback((n) => set(() => ({ topeMensual: n })), [])
+  /* Bolsas de dinero (las 3 base se pueden renombrar, pero no eliminar: las usa el cierre del día) */
+  const guardarBolsa = useCallback((b) => {
+    const id = b.id || uid('bol')
+    set((s) => ({ bolsas: b.id ? s.bolsas.map((x) => (x.id === b.id ? { ...x, ...b } : x)) : [...s.bolsas, { saldoInicial: 0, ...b, id }] }))
+    return id
+  }, [])
+  const eliminarBolsa = useCallback((id) => set((s) => ({ bolsas: s.bolsas.filter((b) => b.id !== id) })), [])
   const setSaldoBolsa = useCallback(
     (id, n) => set((s) => ({ bolsas: s.bolsas.map((b) => (b.id === id ? { ...b, saldoInicial: n } : b)) })), [])
 
@@ -95,16 +107,18 @@ export default function useStore() {
   })), [])
 
   /* Personal del negocio */
-  const guardarPersona = useCallback((p) => set((s) => ({
-    personal: p.id ? s.personal.map((x) => (x.id === p.id ? p : x)) : [...s.personal, { ...p, id: uid('per') }],
-  })), [])
+  const guardarPersona = useCallback((p) => {
+    const id = p.id || uid('per')
+    set((s) => ({ personal: p.id ? s.personal.map((x) => (x.id === p.id ? p : x)) : [...s.personal, { ...p, id }] }))
+    return id
+  }, [])
   const eliminarPersona = useCallback((id) => set((s) => ({ personal: s.personal.filter((p) => p.id !== id) })), [])
 
   const restaurar = useCallback(() => setState(crearSeed()), [])
 
   return {
     state, agregarMovimiento, actualizarMovimiento, eliminarMovimiento, agregarCierre,
-    guardarCuenta, eliminarCuenta, guardarTarjeta, eliminarTarjeta, setTope, setSaldoBolsa,
+    guardarCuenta, eliminarCuenta, guardarTarjeta, eliminarTarjeta, setTope, setSaldoBolsa, guardarBolsa, eliminarBolsa,
     guardarCategoria, eliminarCategoria, agregarSub, quitarSub, guardarPersona, eliminarPersona, restaurar,
   }
 }

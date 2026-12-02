@@ -42,6 +42,7 @@ export default function Cierre({ state, onGuardar }) {
     <>
       <form className="card form" onSubmit={guardar} noValidate>
         <h2>Cierre del día</h2>
+        <p className="ayuda">Captura al terminar de vender: cuánto vendiste, cuánta fue la ganancia y cuánto separas para resurtir. JuCa reparte el dinero en tus bolsas.</p>
         <label className="campo">
           <span>Fecha</span>
           <input type="date" value={fecha} max={todayISO()} onChange={(e) => { setFecha(e.target.value); setOk('') }} />

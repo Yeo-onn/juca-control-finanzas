@@ -30,7 +30,7 @@ export default function AjustesCategorias({ state, actions }) {
     <section className="card">
       <h2 style={{ marginBottom: 10 }}>Categorías</h2>
       <div className="segmentos" style={{ marginBottom: 8 }}>
-        <button className={tipo === 'egreso' ? 'on' : ''} onClick={() => { setTipo('egreso'); setEditId(null) }}>Egresos</button>
+        <button className={tipo === 'egreso' ? 'on' : ''} onClick={() => { setTipo('egreso'); setEditId(null) }}>Gastos</button>
         <button className={tipo === 'ingreso' ? 'on' : ''} onClick={() => { setTipo('ingreso'); setEditId(null) }}>Ingresos</button>
       </div>
       {lista.map((c) => (

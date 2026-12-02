@@ -4,7 +4,7 @@ import { creditoTotal, dineroDisponible, disponibleTarjeta, gastoTarjetasMes, re
 import { daysAgoISO, money, moneyShort, monthKey, todayISO } from '../utils/format'
 
 export default function Inicio({ state, onIr, onAbrir }) {
-  const { cuentas, tarjetas, bolsas, movimientos, topeMensual } = state
+  const { cuentas, tarjetas, bolsas, movimientos, topeMensual, cierres } = state
   const hoy = todayISO()
   const mes = monthKey(hoy)
 
@@ -24,11 +24,22 @@ export default function Inicio({ state, onIr, onAbrir }) {
         <div className="hero-row">
           <div><span>Efectivo</span><strong>{money(d.efectivo)}</strong></div>
           <div><span>Débito</span><strong>{money(d.debito)}</strong></div>
+          <div className="cred"><span>Crédito disp.</span><strong>{money(cred.disponible)}</strong></div>
         </div>
+        <p className="hero-nota">El crédito no suma al total: es lo que aún puedes gastar con tus tarjetas.</p>
       </section>
 
+      {cierres.some((c) => c.fecha === hoy)
+        ? <p className="paso-hoy ok-hoy">Ya cerraste el día de hoy. ¡Buen trabajo!</p>
+        : (
+          <button className="paso-hoy" onClick={() => onIr('cierre')}>
+            <strong>Aún no cierras el día de hoy</strong>
+            <span>Cuando termines de vender, captura tu venta aquí →</span>
+          </button>
+        )}
+
       <div className="quick3">
-        <button className="btn egreso" onClick={() => onIr('nuevo', { tipo: 'egreso' })}><Icon name="up" size={20} />Egreso</button>
+        <button className="btn egreso" onClick={() => onIr('nuevo', { tipo: 'egreso' })}><Icon name="up" size={20} />Gasto</button>
         <button className="btn ingreso" onClick={() => onIr('nuevo', { tipo: 'ingreso' })}><Icon name="down" size={20} />Ingreso</button>
         <button className="btn" onClick={() => onIr('nuevo', { tipo: 'transferencia' })}><Icon name="swap" size={20} />Transferir</button>
       </div>
@@ -64,7 +75,8 @@ export default function Inicio({ state, onIr, onAbrir }) {
       </section>
 
       <section className="card">
-        <h2 style={{ marginBottom: 10 }}>Bolsas de dinero</h2>
+        <h2 style={{ marginBottom: 4 }}>Bolsas de dinero</h2>
+        <p className="nota-chica" style={{ marginBottom: 10 }}>Tu dinero dividido por para qué es. Cada gasto sale de una bolsa.</p>
         <div className="bolsas">
           {bolsas.map((b) => {
             const s = saldoBolsa(b, movimientos, mes)
@@ -82,7 +94,7 @@ export default function Inicio({ state, onIr, onAbrir }) {
         <div className="card-head"><h2>Últimos 30 días</h2><button className="link" onClick={() => onIr('resumen')}>Ver resumen</button></div>
         <div className="tres">
           <div className="mini ing"><small>Ingresos</small><strong>{moneyShort(t.ingresos)}</strong></div>
-          <div className="mini gas"><small>Egresos</small><strong>{moneyShort(t.egresos)}</strong></div>
+          <div className="mini gas"><small>Gastos</small><strong>{moneyShort(t.egresos)}</strong></div>
           <div className="mini"><small>Balance</small><strong className={t.balance < 0 ? 'negativo' : ''}>{moneyShort(t.balance)}</strong></div>
         </div>
       </section>

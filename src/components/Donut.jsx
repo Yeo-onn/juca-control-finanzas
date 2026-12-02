@@ -1,6 +1,6 @@
 import { money } from '../utils/format'
 
-export default function Donut({ datos, etiqueta = 'Egresos' }) {
+export default function Donut({ datos, etiqueta = 'Gastos' }) {
   const total = datos.reduce((a, d) => a + d.total, 0)
   const R = 56
   const C = 2 * Math.PI * R

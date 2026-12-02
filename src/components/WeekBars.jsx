@@ -8,7 +8,7 @@ export default function WeekBars({ semanas }) {
         <div className="bar-col" key={i}>
           <div className="bar-pair">
             <div className="bar ing" style={{ height: `${(s.ingresos / max) * 100}%` }} title={`Ingresos ${moneyShort(s.ingresos)}`} />
-            <div className="bar gas" style={{ height: `${(s.egresos / max) * 100}%` }} title={`Egresos ${moneyShort(s.egresos)}`} />
+            <div className="bar gas" style={{ height: `${(s.egresos / max) * 100}%` }} title={`Gastos ${moneyShort(s.egresos)}`} />
           </div>
           <span className="bar-label">Sem {i + 1}</span>
         </div>

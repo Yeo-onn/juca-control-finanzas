@@ -29,7 +29,7 @@ export default function Resumen({ state }) {
 
       <div className="tres">
         <div className="mini ing"><small>Ingresos</small><strong>{moneyShort(ingresos)}</strong></div>
-        <div className="mini gas"><small>Egresos</small><strong>{moneyShort(egresos)}</strong></div>
+        <div className="mini gas"><small>Gastos</small><strong>{moneyShort(egresos)}</strong></div>
         <div className="mini"><small>Balance</small><strong className={ingresos - egresos < 0 ? 'negativo' : ''}>{moneyShort(ingresos - egresos)}</strong></div>
       </div>
 
@@ -44,7 +44,7 @@ export default function Resumen({ state }) {
       </section>
 
       <section className="card">
-        <h2>Egresos por categoría</h2>
+        <h2>Gastos por categoría</h2>
         {cats.length ? (
           <>
             <Donut datos={cats} />
@@ -63,9 +63,9 @@ export default function Resumen({ state }) {
       </section>
 
       <section className="card">
-        <h2>Ingresos vs egresos por semana</h2>
+        <h2>Ingresos vs gastos por semana</h2>
         <WeekBars semanas={semanas} />
-        <div className="leyenda-bar"><span><i className="ing" /> Ingresos</span><span><i className="gas" /> Egresos</span></div>
+        <div className="leyenda-bar"><span><i className="ing" /> Ingresos</span><span><i className="gas" /> Gastos</span></div>
       </section>
 
       <section className="card">

@@ -10,11 +10,12 @@ import Cierre from './screens/Cierre'
 import Tarjetas from './screens/Tarjetas'
 import Resumen from './screens/Resumen'
 import Ajustes from './screens/Ajustes'
+import Guia from './components/Guia'
 
 const TITULOS = {
   inicio: ['Inicio', '¿Cuánto tengo ahorita?'],
   movimientos: ['Movimientos', 'Historial y calendario'],
-  nuevo: ['Nuevo movimiento', 'Egreso, ingreso o transferencia'],
+  nuevo: ['Nuevo movimiento', 'Gasto, ingreso o transferencia'],
   cierre: ['Cierre del día', 'Venta, ganancia y dinero separado'],
   tarjetas: ['Tarjetas de crédito', 'Crédito disponible y compras a meses'],
   resumen: ['Resumen', 'Gráficas del mes'],
@@ -28,6 +29,13 @@ export default function App() {
   const [init, setInit] = useState({})
   const [detalleId, setDetalleId] = useState(null)
   const [formKey, setFormKey] = useState(0)
+  const [guia, setGuia] = useState(() => {
+    try { return !localStorage.getItem('juca-guia-vista') } catch (e) { return false }
+  })
+  const cerrarGuia = () => {
+    setGuia(false)
+    try { localStorage.setItem('juca-guia-vista', '1') } catch (e) { /* sin almacenamiento */ }
+  }
 
   const ir = (p, extra = {}) => {
     setInit(extra)
@@ -51,7 +59,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} />
+      <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} onAyuda={() => setGuia(true)} />
       <main className="contenido">
         {pantalla === 'inicio' && <Inicio state={state} onIr={ir} onAbrir={abrirDetalle} />}
         {pantalla === 'movimientos' && (
@@ -72,6 +80,7 @@ export default function App() {
         <Footer />
       </main>
       <BottomNav actual={pantalla} onChange={ir} />
+      {guia && <Guia onCerrar={cerrarGuia} />}
     </div>
   )
 }

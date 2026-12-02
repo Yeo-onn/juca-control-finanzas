@@ -58,7 +58,7 @@ export default function Movimientos({ state, detalleId, onAbrir, onCerrar, onEdi
         <input type="search" placeholder="Buscar por nota, categoría o tienda" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar movimientos" />
       </div>
       <div className="segmentos">
-        {[['todos', 'Todos'], ['egreso', 'Egresos'], ['ingreso', 'Ingresos'], ['transferencia', 'Transf.']].map(([id, label]) => (
+        {[['todos', 'Todos'], ['egreso', 'Gastos'], ['ingreso', 'Ingresos'], ['transferencia', 'Transf.']].map(([id, label]) => (
           <button key={id} className={tipo === id ? 'on' : ''} onClick={() => setTipo(id)}>{label}</button>
         ))}
       </div>
@@ -124,7 +124,7 @@ export default function Movimientos({ state, detalleId, onAbrir, onCerrar, onEdi
               <p className={`detalle-monto ${detalle.tipo}`}>{detalle.tipo === 'egreso' ? '-' : detalle.tipo === 'ingreso' ? '+' : ''}{money(detalle.monto)}</p>
             </div>
             <dl className="detalle-lista">
-              <div><dt>Tipo</dt><dd>{detalle.tipo === 'transferencia' ? TITULO_TRANSFER[detalle.subtipo] : detalle.tipo === 'egreso' ? 'Egreso' : 'Ingreso'}</dd></div>
+              <div><dt>Tipo</dt><dd>{detalle.tipo === 'transferencia' ? TITULO_TRANSFER[detalle.subtipo] : detalle.tipo === 'egreso' ? 'Gasto' : 'Ingreso'}</dd></div>
               {detCat && <div><dt>Categoría</dt><dd>{detCat.nombre}{detalle.sub ? ` · ${detalle.sub}` : ''}</dd></div>}
               {detalle.personalId && <div><dt>Pagado a</dt><dd>{personal.find((p) => p.id === detalle.personalId)?.nombre || '—'}</dd></div>}
               {detalle.medio && <div><dt>{detalle.tipo === 'egreso' ? 'Medio de pago' : 'Entró a'}</dt><dd>{nombreRef(detalle.medio, state)}</dd></div>}
