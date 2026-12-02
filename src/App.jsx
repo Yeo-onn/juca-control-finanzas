@@ -1,8 +1,52 @@
+import { useState } from 'react'
+import Header from './components/Header'
+import BottomNav from './components/BottomNav'
+import Footer from './components/Footer'
+import Pronto from './components/Pronto'
+
+const TITULOS = {
+  inicio: ['Inicio', '¿Cuánto tengo ahorita?'],
+  movimientos: ['Movimientos', 'Historial y calendario'],
+  nuevo: ['Nuevo movimiento', 'Egreso, ingreso o transferencia'],
+  cierre: ['Cierre del día', 'Venta, ganancia y dinero separado'],
+  tarjetas: ['Tarjetas de crédito', 'Crédito disponible y compras a meses'],
+  resumen: ['Resumen', 'Gráficas del mes'],
+  ajustes: ['Ajustes', 'Cuentas, categorías y personal'],
+}
+
 export default function App() {
+  const [pantalla, setPantalla] = useState('inicio')
+  const [init, setInit] = useState({})
+  const [detalleId, setDetalleId] = useState(null)
+  const [formKey, setFormKey] = useState(0)
+
+  const ir = (p, extra = {}) => {
+    setInit(extra)
+    setDetalleId(null)
+    setFormKey((k) => k + 1)
+    setPantalla(p)
+    window.scrollTo({ top: 0 })
+  }
+
+  const abrirDetalle = (id) => { setDetalleId(id); setPantalla('movimientos') }
+
+
+  const [titulo, sub] = TITULOS[pantalla]
+
   return (
-    <main style={{ padding: 24 }}>
-      <h1>JuCa</h1>
-      <p>Control de finanzas para Botanas Cuenca.</p>
-    </main>
+    <div className="app">
+      <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} />
+      <main className="contenido">
+        {pantalla === 'inicio' && <Pronto nombre={titulo} />}
+        {pantalla === 'movimientos' && <Pronto nombre={titulo} />}
+        {pantalla === 'nuevo' && <Pronto nombre={titulo} />}
+        {pantalla === 'cierre' && <Pronto nombre={titulo} />}
+        {pantalla === 'tarjetas' && <Pronto nombre={titulo} />}
+        {pantalla === 'resumen' && <Pronto nombre={titulo} />}
+        {pantalla === 'ajustes' && <Pronto nombre={titulo} />}
+        <Footer />
+      </main>
+      <BottomNav actual={pantalla} onChange={ir} />
+    </div>
   )
 }
