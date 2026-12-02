@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import useStore from './hooks/useStore'
 import Header from './components/Header'
 import BottomNav from './components/BottomNav'
 import Footer from './components/Footer'
 import Pronto from './components/Pronto'
+import Inicio from './screens/Inicio'
 
 const TITULOS = {
   inicio: ['Inicio', '¿Cuánto tengo ahorita?'],
@@ -15,6 +17,8 @@ const TITULOS = {
 }
 
 export default function App() {
+  const store = useStore()
+  const { state } = store
   const [pantalla, setPantalla] = useState('inicio')
   const [init, setInit] = useState({})
   const [detalleId, setDetalleId] = useState(null)
@@ -37,7 +41,7 @@ export default function App() {
     <div className="app">
       <Header titulo={titulo} subtitulo={sub} onAjustes={() => ir('ajustes')} />
       <main className="contenido">
-        {pantalla === 'inicio' && <Pronto nombre={titulo} />}
+        {pantalla === 'inicio' && <Inicio state={state} onIr={ir} onAbrir={abrirDetalle} />}
         {pantalla === 'movimientos' && <Pronto nombre={titulo} />}
         {pantalla === 'nuevo' && <Pronto nombre={titulo} />}
         {pantalla === 'cierre' && <Pronto nombre={titulo} />}

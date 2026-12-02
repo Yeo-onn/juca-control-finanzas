@@ -1,0 +1,44 @@
+.hero-card { background: #fff; border-radius: var(--radio); padding: 18px; box-shadow: 0 10px 28px rgba(14,143,138,.16); border-top: 4px solid var(--amarillo); }
+.hero-label { font-size: 13px; color: var(--suave); }
+.hero-monto { font-size: 34px; font-weight: 800; margin: 2px 0 14px; letter-spacing: -.5px; }
+.hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hero-row div { background: var(--turq-claro); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.hero-row span { font-size: 12px; color: var(--suave); }
+.hero-row strong { font-size: 17px; }
+
+.quick3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.quick3 .btn { flex-direction: column; gap: 4px; font-size: 12.5px; padding: 11px 6px; }
+
+.cred-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.cred-total strong { font-size: 24px; }
+.cred-total span { font-size: 12.5px; color: var(--suave); }
+.cred-fila { display: flex; justify-content: space-between; font-size: 13.5px; padding: 8px 0; border-top: 1px solid var(--borde); }
+.cred-fila small { display: block; color: var(--suave); font-size: 11.5px; }
+.cred-fila b { text-align: right; }
+
+.bolsas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bolsa { background: var(--turq-claro); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
+.bolsa small { font-size: 11.5px; color: var(--suave); line-height: 1.2; min-height: 28px; }
+.bolsa strong { font-size: 15px; }
+.bolsa.resurtido { background: #fff1e8; }
+.bolsa.ganancias { background: #e8f8ee; }
+.bolsa.fondo { background: #fff6dc; }
+
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mini { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 11px; display: flex; flex-direction: column; gap: 3px; }
+.mini small { color: var(--suave); font-size: 12px; }
+.mini strong { font-size: 15px; }
+.mini.ing strong { color: var(--verde); }
+.mini.gas strong { color: var(--naranja); }
+
+.tx { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 9px 0; border-bottom: 1px solid var(--borde); }
+.tx:last-child { border-bottom: 0; }
+.tx-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tx-info strong { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-info small { color: var(--suave); font-size: 12px; }
+.tx-monto { font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+.tx-monto.egreso { color: var(--naranja); }
+.tx-monto.ingreso { color: var(--verde); }
+.tx-monto.transferencia { color: var(--turq-osc); }
+.etiqueta { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #ede9fe; color: #6c5ce7; margin-left: 6px; }
+.dia { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin-bottom: 4px; }
