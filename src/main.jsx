@@ -5,6 +5,7 @@ import './styles/base.css'
 import './styles/layout.css'
 import './styles/inicio.css'
 import './styles/forms.css'
+import './styles/tarjetas.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

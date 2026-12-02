@@ -7,6 +7,7 @@ import Pronto from './components/Pronto'
 import Inicio from './screens/Inicio'
 import Nuevo from './screens/Nuevo'
 import Cierre from './screens/Cierre'
+import Tarjetas from './screens/Tarjetas'
 
 const TITULOS = {
   inicio: ['Inicio', '¿Cuánto tengo ahorita?'],
@@ -54,7 +55,7 @@ export default function App() {
         {pantalla === 'movimientos' && <Pronto nombre={titulo} />}
         {pantalla === 'nuevo' && <Nuevo key={formKey} state={state} init={init} onGuardar={guardarMovimiento} actions={store} />}
         {pantalla === 'cierre' && <Cierre state={state} onGuardar={store.agregarCierre} />}
-        {pantalla === 'tarjetas' && <Pronto nombre={titulo} />}
+        {pantalla === 'tarjetas' && <Tarjetas state={state} onIr={ir} actions={store} />}
         {pantalla === 'resumen' && <Pronto nombre={titulo} />}
         {pantalla === 'ajustes' && <Pronto nombre={titulo} />}
         <Footer />
