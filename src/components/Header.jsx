@@ -5,7 +5,7 @@ export default function Header({ titulo, subtitulo, onAjustes, onAyuda, tema, on
     <header className="app-header">
       <div className="header-top">
         <div>
-          <p className="marca"><span className="logo-juca">J</span>JuCa<small>Control de finanzas</small></p>
+          <p className="marca"><img className="logo-juca" src="/icon.svg" alt="" width="28" height="28" />JuCa<small>Control de finanzas</small></p>
           <h1>{titulo}</h1>
           {subtitulo && <p className="sub">{subtitulo}</p>}
         </div>
