@@ -1,0 +1,18 @@
+.donut-wrap { display: flex; justify-content: center; margin: 6px 0; }
+.donut-t1 { font-size: 11px; fill: #5b6f74; }
+.donut-t2 { font-size: 15px; font-weight: 800; fill: #14262b; }
+.leyenda { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.leyenda li { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+.leyenda i { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+.leyenda span { flex: 1; }
+.leyenda em { font-style: normal; color: var(--suave); font-size: 13px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 12px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.bar-pair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.bar { width: 40%; border-radius: 6px 6px 0 0; min-height: 2px; }
+.bar.ing, .leyenda-bar i.ing { background: var(--verde); }
+.bar.gas, .leyenda-bar i.gas { background: var(--naranja); }
+.bar-label { font-size: 11px; color: var(--suave); margin-top: 6px; }
+.leyenda-bar { display: flex; gap: 16px; justify-content: center; margin-top: 10px; font-size: 12.5px; }
+.leyenda-bar span { display: flex; align-items: center; gap: 6px; }
+.leyenda-bar i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
